@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MineMarket - Boutique Minecraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #4CAF50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4CAF50;
+            text-shadow: 2px 2px 0 #2d2d2d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            background-color: #4CAF50;
+            color: #fff;
+        }
+
+        .user-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4CAF50;
+            border: 2px solid #4CAF50;
+        }
+
+        .btn-outline:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        /* Lang selector */
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            border-radius: 5px;
+            overflow: hidden;
+            min-width: 140px;
+            z-index: 200;
+        }
+
+        .lang-dropdown.show {
+            display: block;
+        }
+
+        .lang-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: none;
+            border: none;
+            color: #ddd;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .lang-dropdown button:hover {
+            background: #4CAF50;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 70vh;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, #2d2d2d, #1a1a1a);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 2px solid #4CAF50;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #bbb;
+            font-size: 1.2rem;
+        }
+
+        /* Products */
+        .section-title {
+            color: #4CAF50;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid #4CAF50;
+            padding-left: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: #2d2d2d;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #3d3d3d;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+            border-color: #4CAF50;
+        }
+
+        .product-image {
+            height: 180px;
+            background: linear-gradient(135deg, #3d5a3d, #2d4a2d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-info h3 {
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-info .btn {
+            width: 100%;
+        }
+
+        /* Auth forms */
+        .auth-container {
+            max-width: 450px;
+            margin: 3rem auto;
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+        }
+
+        .auth-container h2 {
+            color: #4CAF50;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: #1a1a1a;
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .auth-container .btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 1rem;
+            color: #aaa;
+        }
+
+        .switch-auth a {
+            color: #4CAF50;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: #f44336;
+            margin-top: 0.5rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .success-msg {
+            color: #4CAF50;
+            margin-top: 0.5rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        /* Profile */
+        .profile-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #4CAF50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+        }
+
+        .profile-card h2 {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-card .email {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat {
+            text-align: center;
+            background: #1a1a1a;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .stat .number {
+            font-size: 1.8rem;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .stat .label {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        /* Cart */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2d2d2d;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #3d3d3d;
+        }
+
+        .cart-item-info h3 {
+            color: #4CAF50;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-price {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #4CAF50;
+        }
+
+        .cart-total span {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+
+        .remove-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        /* About */
+        .about-content {
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+        }
+
+        .about-content h2 {
+            color: #4CAF50;
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #2d2d2d;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid #4CAF50;
+        }
+
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: #1a1a1a;
+            border: 1px solid #555;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 1rem;
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transform: translateY(200px);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            background: #f44336;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d2d2d;
+            padding: 2rem;
+            text-align: center;
+            color: #aaa;
+            margin-top: 3rem;
+            border-top: 3px solid #4CAF50;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+            nav {
+                gap: 0.5rem;
+            }
+            nav a {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo" onclick="showPage('home')">
+        ⛏️ Mine<span>Market</span>
+    </div>
+    <nav>
+        <a onclick="showPage('home')" data-i18n="nav_home">Accueil</a>
+        <a onclick="showPage('shop')" data-i18n="nav_shop">Boutique</a>
+        <a onclick="showPage('about')" data-i18n="nav_about">À propos</a>
+        <a onclick="showPage('contact')" data-i18n="nav_contact">Contact</a>
+        <a onclick="showPage('cart')" data-i18n="nav_cart">🛒 Panier (<span id="cart-count">0</span>)</a>
+    </nav>
+    <div class="user-buttons">
+        <div class="lang-selector">
+            <button class="lang-btn" onclick="toggleLang()">🌐 <span id="current-lang">FR</span></button>
+            <div class="lang-dropdown" id="lang-dropdown">
+                <button onclick="setLang('fr')">🇫🇷 Français</button>
+                <button onclick="setLang('en')">🇬🇧 English</button>
+                <button onclick="setLang('es')">🇪🇸 Español</button>
+            </div>
+        </div>
+        <div id="auth-buttons">
+            <button class="btn btn-outline" onclick="showPage('login')" data-i18n="nav_login">Connexion</button>
+            <button class="btn btn-primary" onclick="showPage('register')" data-i18n="nav_register">S'inscrire</button>
+        </div>
+        <div id="user-menu" style="display:none;">
+            <button class="btn btn-primary" onclick="showPage('profile')" id="profile-btn">👤</button>
+            <button class="btn btn-outline" onclick="logout()" data-i18n="nav_logout">Déconnexion</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- PAGE ACCUEIL -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <h1 data-i18n="hero_title">Bienvenue sur MineMarket</h1>
+            <p data-i18n="hero_subtitle">La meilleure boutique pour vos produits Minecraft : CDs, licences et plus encore !</p>
+        </div>
+        <h2 class="section-title" data-i18n="featured">Produits populaires</h2>
+        <div class="products-grid" id="featured-products"></div>
+    </div>
+
+    <!-- PAGE BOUTIQUE -->
+    <div id="page-shop" class="page">
+        <h2 class="section-title" data-i18n="all_products">Tous nos produits</h2>
+        <div class="products-grid" id="all-products"></div>
+    </div>
+
+    <!-- PAGE CONNEXION -->
+    <div id="page-login" class="page">
+        <div class="auth-container">
+            <h2 data-i18n="login_title">Connexion</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label data-i18n="email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password">Mot de passe</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="error-msg" id="login-error"></div>
+                <button type="submit" class="btn btn-primary" data-i18n="login_btn">Se connecter</button>
+            </form>
+            <div class="switch-auth">
+                <span data-i18n="no_account">Pas de compte ?</span> <a onclick="showPage('register')" data-i18n="register_link">S'inscrire</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE INSCRIPTION -->
+    <div id="page-register" class="page">
+        <div class="auth-container">
+            <h2 data-i18n="register_title">Inscription</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label data-i18n="username">Nom d'utilisateur</label>
+                    <input type="text" id="reg-username" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email">Email</label>
+                    <input type="email" id="reg-email" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="password">Mot de passe</label>
+                    <input type="password" id="reg-password" required minlength="6">
+                </div>
+                <div class="error-msg" id="reg-error"></div>
+                <button type="submit" class="btn btn-primary" data-i18n="register_btn">S'inscrire</button>
+            </form>
+            <div class="switch-auth">
+                <span data-i18n="have_account">Déjà un compte ?</span> <a onclick="showPage('login')" data-i18n="login_link">Connexion</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE PROFIL -->
+    <div id="page-profile" class="page">
+        <div class="profile-card">
+            <div class="profile-avatar">👤</div>
+            <h2 id="profile-username">Utilisateur</h2>
+            <p class="email" id="profile-email">email@exemple.com</p>
+            <div class="profile-stats">
+                <div class="stat">
+                    <div class="number" id="stat-orders">0</div>
+                    <div class="label" data-i18n="orders">Commandes</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="stat-cart">0</div>
+                    <div class="label" data-i18n="cart_items">Articles panier</div>
+                </div>
+                <div class="stat">
+                    <div class="number">💎</div>
+                    <div class="label" data-i18n="member">Membre</div>
+                </div>
+            </div>
+            <button class="btn btn-outline" onclick="showPage('shop')" style="width:100%;" data-i18n="continue_shopping">Continuer mes achats</button>
+        </div>
+    </div>
+
+    <!-- PAGE PANIER -->
+    <div id="page-cart" class="page">
+        <h2 class="section-title" data-i18n="your_cart">Votre panier</h2>
+        <div id="cart-content"></div>
+    </div>
+
+    <!-- PAGE À PROPOS -->
+    <div id="page-about" class="page">
+        <div class="about-content">
+            <h2 data-i18n="about_title">À propos de MineMarket</h2>
+            <p data-i18n="about_text1">MineMarket est la boutique officielle pour tous les fans de Minecraft. Nous proposons une large gamme de produits : CDs de musique du jeu, licences premium, packs de ressources et bien plus encore.</p>
+            <p data-i18n="about_text2">Notre mission est de fournir aux joueurs des produits de haute qualité à des prix abordables, avec un service client exceptionnel.</p>
+            <p data-i18n="about_text3">Tous nos produits sont 100% authentiques et compatibles avec toutes les versions de Minecraft.</p>
+            <h2 style="margin-top:2rem;" data-i18n="why_us">Pourquoi nous choisir ?</h2>
+            <p>✅ <span data-i18n="why1">Livraison instantanée par email</span></p>
+            <p>✅ <span data-i18n="why2">Paiement sécurisé</span></p>
+            <p>✅ <span data-i18n="why3">Support 24/7</span></p>
+            <p>✅ <span data-i18n="why4">Satisfaction garantie</span></p>
+        </div>
+    </div>
+
+    <!-- PAGE CONTACT -->
+    <div id="page-contact" class="page">
+        <div class="contact-form">
+            <h2 data-i18n="contact_title" style="color:#4CAF50;margin-bottom:1.5rem;text-align:center;">Contactez-nous</h2>
+            <form onsubmit="handleContact(event)">
+                <div class="form-group">
+                    <label data-i18n="your_name">Votre nom</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="email">Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="message">Message</label>
+                    <textarea required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="send">Envoyer</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-links">
+        <a onclick="showPage('home')" data-i18n="nav_home">Accueil</a>
+        <a onclick="showPage('shop')" data-i18n="nav_shop">Boutique</a>
+        <a onclick="showPage('about')" data-i18n="nav_about">À propos</a>
+        <a onclick="showPage('contact')" data-i18n="nav_contact">Contact</a>
+    </div>
+    <p>© 2024 MineMarket - <span data-i18n="footer_text">Tous droits réservés</span></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // ===== DONNÉES =====
+    const products = [
+        { id: 1, name: "CD - Sweden", desc: "La musique iconique de Minecraft", price: 9.99, icon: "💿", popular: true },
+        { id: 2, name: "CD - Calm", desc: "Musique relaxante pour vos constructions", price: 7.99, icon: "🎵", popular: true },
+        { id: 3, name: "Licence Premium", desc: "Accès à toutes les fonctionnalités", price: 24.99, icon: "🎫", popular: true },
+        { id: 4, name: "Pack de ressources HD", desc: "Textures haute définition", price: 14.99, icon: "🖼️", popular: false },
+        { id: 5, name: "CD - Pigstep", desc: "Le hit des discothèques Minecraft", price: 8.99, icon: "💿", popular: true },
+        { id: 6, name: "Skin exclusif", desc: "Personnalisez votre personnage", price: 4.99, icon: "👤", popular: false },
+        { id: 7, name: "Licence Serveur", desc: "Pour votre serveur Minecraft", price: 39.99, icon: "🖥️", popular: false },
+        { id: 8, name: "Pack Redstone", desc: "Guide complet des circuits redstone", price: 12.99, icon: "⚡", popular: true }
+    ];
+
+    const translations = {
+        fr: {
+            nav_home: "Accueil", nav_shop: "Boutique", nav_about: "À propos", nav_contact: "Contact",
+            nav_cart: "🛒 Panier", nav_login: "Connexion", nav_register: "S'inscrire", nav_logout: "Déconnexion",
+            hero_title: "Bienvenue sur MineMarket",
+            hero_subtitle: "La meilleure boutique pour vos produits Minecraft : CDs, licences et plus encore !",
+            featured: "Produits populaires", all_products: "Tous nos produits",
+            login_title: "Connexion", email: "Email", password: "Mot de passe", login_btn: "Se connecter",
+            no_account: "Pas de compte ?", register_link: "S'inscrire",
+            register_title: "Inscription", username: "Nom d'utilisateur", register_btn: "S'inscrire",
+            have_account: "Déjà un compte ?", login_link: "Connexion",
+            orders: "Commandes", cart_items: "Articles panier", member: "Membre",
+            continue_shopping: "Continuer mes achats", your_cart: "Votre panier",
+            about_title: "À propos de MineMarket",
+            about_text1: "MineMarket est la boutique officielle pour tous les fans de Minecraft. Nous proposons une large gamme de produits : CDs de musique du jeu, licences premium, packs de ressources et bien plus encore.",
+            about_text2: "Notre mission est de fournir aux joueurs des produits de haute qualité à des prix abordables, avec un service client exceptionnel.",
+            about_text3: "Tous nos produits sont 100% authentiques et compatibles avec toutes les versions de Minecraft.",
+            why_us: "Pourquoi nous choisir ?", why1: "Livraison instantanée par email", why2: "Paiement sécurisé",
+            why3: "Support 24/7", why4: "Satisfaction garantie",
+            contact_title: "Contactez-nous", your_name: "Votre nom", message: "Message", send: "Envoyer",
+            footer_text: "Tous droits réservés", add_to_cart: "Ajouter au panier", buy: "Acheter",
+            cart_empty: "Votre panier est vide", total: "Total", checkout: "Commander",
+            login_success: "Connexion réussie !", login_error: "Email ou mot de passe incorrect",
+            register_success: "Inscription réussie ! Vous pouvez maintenant vous connecter.",
+            register_error: "Cet email est déjà utilisé", cart_added: "Ajouté au panier !",
+            cart_removed: "Retiré du panier", message_sent: "Message envoyé !",
+            logout_msg: "Déconnecté", need_login: "Veuillez vous connecter pour commander",
+            cart_cleared: "Commande passée ! Merci pour votre achat."
+        },
+        en: {
+            nav_home: "Home", nav_shop: "Shop", nav_about: "About", nav_contact: "Contact",
+            nav_cart: "🛒 Cart", nav_login: "Login", nav_register: "Sign up", nav_logout: "Logout",
+            hero_title: "Welcome to MineMarket",
+            hero_subtitle: "The best shop for your Minecraft products: CDs, licenses and more!",
+            featured: "Popular products", all_products: "All our products",
+            login_title: "Login", email: "Email", password: "Password", login_btn: "Login",
+            no_account: "No account?", register_link: "Sign up",
+            register_title: "Sign up", username: "Username", register_btn: "Sign up",
+            have_account: "Already have an account?", login_link: "Login",
+            orders: "Orders", cart_items: "Cart items", member: "Member",
+            continue_shopping: "Continue shopping", your_cart: "Your cart",
+            about_title: "About MineMarket",
+            about_text1: "MineMarket is the official shop for all Minecraft fans. We offer a wide range of products: game music CDs, premium licenses, resource packs and much more.",
+            about_text2: "Our mission is to provide players with high quality products at affordable prices, with exceptional customer service.",
+            about_text3: "All our products are 100% authentic and compatible with all versions of Minecraft.",
+            why_us: "Why choose us?", why1: "Instant email delivery", why2: "Secure payment",
+            why3: "24/7 support", why4: "Satisfaction guaranteed",
+            contact_title: "Contact us", your_name: "Your name", message: "Message", send: "Send",
+            footer_text: "All rights reserved", add_to_cart: "Add to cart", buy: "Buy",
+            cart_empty: "Your cart is empty", total: "Total", checkout: "Checkout",
+            login_success: "Login successful!", login_error: "Incorrect email or password",
+            register_success: "Registration successful! You can now login.",
+            register_error: "This email is already used", cart_added: "Added to cart!",
+            cart_removed: "Removed from cart", message_sent: "Message sent!",
+            logout_msg: "Logged out", need_login: "Please login to checkout",
+            cart_cleared: "Order placed! Thank you for your purchase."
+        },
+        es: {
+            nav_home: "Inicio", nav_shop: "Tienda", nav_about: "Acerca de", nav_contact: "Contacto",
+            nav_cart: "🛒 Carrito", nav_login: "Iniciar sesión", nav_register: "Registrarse", nav_logout: "Cerrar sesión",
+            hero_title: "Bienvenido a MineMarket",
+            hero_subtitle: "¡La mejor tienda para tus productos de Minecraft: CDs, licencias y más!",
+            featured: "Productos populares", all_products: "Todos nuestros productos",
+            login_title: "Iniciar sesión", email: "Correo", password: "Contraseña", login_btn: "Entrar",
+            no_account: "¿No tienes cuenta?", register_link: "Registrarse",
+            register_title: "Registro", username: "Nombre de usuario", register_btn: "Registrarse",
+            have_account: "¿Ya tienes cuenta?", login_link: "Entrar",
+            orders: "Pedidos", cart_items: "Artículos", member: "Miembro",
+            continue_shopping: "Seguir comprando", your_cart: "Tu carrito",
+            about_title: "Acerca de MineMarket",
+            about_text1: "MineMarket es la tienda oficial para todos los fans de Minecraft. Ofrecemos una amplia gama de productos: CDs de música del juego, licencias premium, packs de recursos y mucho más.",
+            about_text2: "Nuestra misión es ofrecer a los jugadores productos de alta calidad a precios asequibles, con un servicio al cliente excepcional.",
+            about_text3: "Todos nuestros productos son 100% auténticos y compatibles con todas las versiones de Minecraft.",
+            why_us: "¿Por qué elegirnos?", why1: "Entrega instantánea por email", why2: "Pago seguro",
+            why3: "Soporte 24/7", why4: "Satisfacción garantizada",
+            contact_title: "Contáctanos", your_name: "Tu nombre", message: "Mensaje", send: "Enviar",
+            footer_text: "Todos los derechos reservados", add_to_cart: "Añadir al carrito", buy: "Comprar",
+            cart_empty: "Tu carrito está vacío", total: "Total", checkout: "Pagar",
+            login_success: "¡Sesión iniciada!", login_error: "Correo o contraseña incorrectos",
+            register_success: "¡Registro exitoso! Ahora puedes iniciar sesión.",
+            register_error: "Este correo ya está en uso", cart_added: "¡Añadido al carrito!",
+            cart_removed: "Eliminado del carrito", message_sent: "¡Mensaje enviado!",
+            logout_msg: "Sesión cerrada", need_login: "Inicia sesión para pagar",
+            cart_cleared: "¡Pedido realizado! Gracias por tu compra."
+        }
+    };
+
+    // ===== ÉTAT =====
+    let currentLang = 'fr';
+    let currentUser = null;
+    let users = [];
+    let cart = [];
+
+    // Charger les données depuis localStorage
+    function loadData() {
+        try {
+            const savedUsers = localStorage.getItem('mm_users');
+            if (savedUsers) users = JSON.parse(savedUsers);
+            
+            const savedCart = localStorage.getItem('mm_cart');
+            if (savedCart) cart = JSON.parse(savedCart);
+            
+            const savedUser = localStorage.getItem('mm_currentUser');
+            if (savedUser) currentUser = JSON.parse(savedUser);
+            
+            const savedLang = localStorage.getItem('mm_lang');
+            if (savedLang && translations[savedLang]) currentLang = savedLang;
+        } catch(e) { console.error(e); }
+        updateUI();
+        updateCartCount();
+    }
+
+    function saveData() {
+        localStorage.setItem('mm_users', JSON.stringify(users));
+        localStorage.setItem('mm_cart', JSON.stringify(cart));
+        localStorage.setItem('mm_currentUser', JSON.stringify(currentUser));
+        localStorage.setItem('mm_lang', currentLang);
+    }
+
+    // ===== NAVIGATION =====
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('page-' + page);
+        if (target) target.classList.add('active');
+        window.scrollTo(0, 0);
+        
+        if (page === 'cart') renderCart();
+        if (page === 'profile') renderProfile();
+        if (page === 'shop') renderProducts('all');
+        if (page === 'home') renderProducts('featured');
+    }
+
+    // ===== LANGUES =====
+    function toggleLang() {
+        document.getElementById('lang-dropdown').classList.toggle('show');
+    }
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.getElementById('lang-dropdown').classList.remove('show');
+        document.getElementById('current-lang').textContent = lang.toUpperCase();
+        applyTranslations();
+        saveData();
+        // Re-render products
+        if (document.getElementById('page-shop').classList.contains('active')) renderProducts('all');
+        if (document.getElementById('page-home').classList.contains('active')) renderProducts('featured');
+        renderCart();
+    }
+
+    function applyTranslations() {
+        const t = translations[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = t[key];
+                } else {
+                    el.textContent = t[key];
+                }
+            }
+        });
+        // Update dynamic nav cart text
+        document.querySelector('nav a[onclick="showPage(\'cart\')"]').innerHTML = 
+            t.nav_cart + ' (<span id="cart-count">' + cart.length + '</span>)';
+        // Re-bind cart count
+        updateCartCount();
+    }
+
+    // ===== PRODUITS =====
+    function renderProducts(filter = 'all') {
+        const t = translations[currentLang];
+        const gridId = filter === 'featured' ? 'featured-products' : 'all-products';
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        
+        let list = products;
+        if (filter === 'featured') list = products.filter(p => p.popular);
+        
+        grid.innerHTML = list.map(p => `
+            <div class="product-card">
+                <div class="product-image">${p.icon}</div>
+                <div class="product-info">
+                    <h3>${p.name}</h3>
+                    <p>${p.desc}</p>
+                    <div class="product-price">${p.price.toFixed(2)} €</div>
+                    <button class="btn btn-primary" onclick="addToCart(${p.id})">${t.add_to_cart}</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ===== PANIER =====
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+            existing.qty++;
+        } else {
+            cart.push({ ...product, qty: 1 });
+        }
+        
+        saveData();
+        updateCartCount();
+        showToast(translations[currentLang].cart_added);
+        renderCart();
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveData();
+        updateCartCount();
+        showToast(translations[currentLang].cart_removed);
+        renderCart();
+    }
+
+    function updateCartCount() {
+        const countEls = document.querySelectorAll('#cart-count');
+        countEls.forEach(el => el.textContent = cart.reduce((s, i) => s + i.qty, 0));
+    }
+
+    function renderCart() {
+        const t = translations[currentLang];
+        const container = document.getElementById('cart-content');
+        if (!container) return;
+        
+        if (cart.length === 0) {
+            container.innerHTML = `<div class="cart-empty">🛒 ${t.cart_empty}</div>`;
+            return;
+        }
+        
+        let total = 0;
+        container.innerHTML = cart.map(item => {
+            total += item.price * item.qty;
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h3>${item.icon} ${item.name} × ${item.qty}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                    <div style="display:flex;align-items:center;">
+                        <div class="cart-item-price">${(item.price * item.qty).toFixed(2)} €</div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        
+        container.innerHTML += `
+            <div class="cart-total">
+                ${t.total} : <span>${total.toFixed(2)} €</span>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:1rem;padding:1rem;font-size:1.1rem;" onclick="checkout()">
+                ${t.checkout}
+            </button>
+        `;
+    }
+
+    function checkout() {
+        if (!currentUser) {
+            showToast(translations[currentLang].need_login, true);
+            showPage('login');
+            return;
+        }
+        showToast(translations[currentLang].cart_cleared);
+        cart = [];
+        saveData();
+        updateCartCount();
+        renderCart();
+        updateUI();
+    }
+
+    // ===== AUTH =====
+    function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value;
+        const errEl = document.getElementById('login-error');
+        
+        const user = users.find(u => u.email === email && u.password === password);
+        if (user) {
+            currentUser = { username: user.username, email: user.email, orders: user.orders || 0 };
+            saveData();
+            updateUI();
+            showToast(translations[currentLang].login_success);
+            showPage('home');
+            errEl.style.display = 'none';
+        } else {
+            errEl.textContent = translations[currentLang].login_error;
+            errEl.style.display = 'block';
+        }
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+        const errEl = document.getElementById('reg-error');
+        
+        if (users.find(u => u.email === email)) {
+            errEl.textContent = translations[currentLang].register_error;
+            errEl.style.display = 'block';
+            return;
+        }
+        
+        users.push({ username, email, password, orders: 0 });
+        saveData();
+        showToast(translations[currentLang].register_success);
+        showPage('login');
+        errEl.style.display = 'none';
+        document.getElementById('reg-username').value = '';
+        document.getElementById('reg-email').value = '';
+        document.getElementById('reg-password').value = '';
+    }
+
+    function logout() {
+        currentUser = null;
+        saveData();
+        updateUI();
+        showToast(translations[currentLang].logout_msg);
+        showPage('home');
+    }
+
+    function updateUI() {
+        const authBtns = document.getElementById('auth-buttons');
+        const userMenu = document.getElementById('user-menu');
+        
+        if (currentUser) {
+            authBtns.style.display = 'none';
+            userMenu.style.display = 'flex';
+            userMenu.style.gap = '0.5rem';
+            document.getElementById('profile-btn').textContent = '👤 ' + currentUser.username;
+        } else {
+            authBtns.style.display = 'flex';
+            authBtns.style.gap = '0.8rem';
+            userMenu.style.display = 'none';
+        }
+        updateCartCount();
+    }
+
+    function renderProfile() {
+        if (!currentUser) { showPage('login'); return; }
+        document.getElementById('profile-username').textContent = currentUser.username;
+        document.getElementById('profile-email').textContent = currentUser.email;
+        document.getElementById('stat-orders').textContent = currentUser.orders || 0;
+        document.getElementById('stat-cart').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    // ===== CONTACT =====
+    function handleContact(e) {
+        e.preventDefault();
+        showToast(translations[currentLang].message_sent);
+        e.target.reset();
+    }
+
+    // ===== TOAST =====
+    let toastTimer;
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.className = 'toast show' + (isError ? ' error' : '');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // ===== INIT =====
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.lang-selector')) {
+            document.getElementById('lang-dropdown').classList.remove('show');
+        }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        loadData();
+        document.getElementById('current-lang').textContent = currentLang.toUpperCase();
+        applyTranslations();
+        renderProducts('featured');
+        renderProducts('all');
+        renderCart();
+        updateUI();
+    });
+</script>
+
+</body>
+</html>
